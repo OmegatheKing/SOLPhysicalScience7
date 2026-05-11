@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physical Science Mastery - Made By Abhaya</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --text-color: #e0e0e0;
+            --accent-color: #5dade2;
+            --correct-color: #28b463;
+            --wrong-color: #cb4335;
+            --border-color: #333;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .branding-tag {
+            position: fixed;
+            top: 15px;
+            right: 25px;
+            font-style: italic;
+            font-weight: bold;
+            color: var(--accent-color);
+            z-index: 1200;
+            background: rgba(13, 13, 13, 0.8);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .score-tracker {
+            position: sticky;
+            top: 0;
+            background-color: #1a252f;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.5em;
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        }
+
+        header { padding: 60px 20px 30px 20px; text-align: center; }
+        h1 { font-size: 2.8em; margin: 0; color: var(--accent-color); }
+        .subtitle { font-size: 1.2em; color: #888; }
+
+        .container { max-width: 900px; margin: auto; padding: 20px; }
+
+        .unit-title {
+            color: var(--accent-color);
+            border-bottom: 1px solid #444;
+            margin: 50px 0 25px 0;
+            font-size: 1.8em;
+            font-variant: small-caps;
+            padding-bottom: 10px;
+        }
+
+        .question-block {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .question-text { font-size: 1.3em; font-weight: bold; margin-bottom: 20px; display: block; }
+
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media (max-width: 600px) { .options { grid-template-columns: 1fr; } }
+
+        button {
+            background-color: #252525;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            text-align: left;
+            cursor: pointer;
+            font-family: "Times New Roman", serif;
+            font-size: 1.1em;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        button:hover:not([disabled]) { background-color: #333; border-color: var(--accent-color); }
+        button.correct { background-color: var(--correct-color) !important; color: white; }
+        button.wrong { background-color: var(--wrong-color) !important; color: white; }
+        button[disabled] { cursor: default; }
+
+        footer { text-align: center; padding: 50px; color: #555; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="branding-tag">Made By Abhaya</div>
+
+<div class="score-tracker">
+    Progress: <span id="score">0</span> / <span id="attempted">0</span> Correct
+</div>
+
+<header>
+    <h1>Physical Science Comprehensive Review</h1>
+    <div class="subtitle">Complete 9-Unit Practice Exam</div>
+</header>
+
+<div class="container" id="quiz-container"></div>
+
+<footer>
+    &bull; Made By Abhaya &bull; 2026 &bull; Physical Science Mastery
+</footer>
+
+<script>
+    const units = [
+        {
+            title: "Unit 1: Scientific & Engineering Practices",
+            questions: [
+                { q: "Which requires empirical evidence to answer?", a: ["Favorite food", "Boiling point of water", "Best art style", "Subjective truth"], c: 1 },
+                { q: "The variable that is intentionally changed is the:", a: ["Dependent", "Constant", "Independent", "Control"], c: 2 },
+                { q: "Which tool measures metric liquid volume?", a: ["Balance", "Meter stick", "Graduated cylinder", "Stopwatch"], c: 2 },
+                { q: "A 'control' is used in an investigation to:", a: ["Change results", "Provide a baseline", "Speed up testing", "Ignore variables"], c: 1 },
+                { q: "Which describes a relationship but doesn't explain why?", a: ["Theory", "Hypothesis", "Scientific Law", "Inference"], c: 2 },
+                { q: "Metric measurements for length use:", a: ["Grams", "Liters", "Meters", "Seconds"], c: 2 },
+                { q: "Constraints in engineering define:", a: ["Goals", "Success criteria", "Limits/Restrictions", "Hypotheses"], c: 2 },
+                { q: "Repeating trials helps ensure data is:", a: ["Biased", "Reliable", "Short", "Inaccurate"], c: 1 },
+                { q: "Independent variables are usually on the:", a: ["Y-axis", "X-axis", "Legend", "Title"], c: 1 },
+                { q: "When evaluating sources, 'bias' refers to:", a: ["Length", "Author's perspective", "Date", "Format"], c: 1 }
+            ]
+        },
+        {
+            title: "Unit 2: Atomic Structure (PS.2)",
+            questions: [
+                { q: "Atoms are composed of:", a: ["Cells", "Subatomic particles", "Molecules", "Tissues"], c: 1 },
+                { q: "The atomic number represents the number of:", a: ["Neutrons", "Electrons", "Protons", "Quarks"], c: 2 },
+                { q: "Who proposed the 'plum pudding' model?", a: ["Dalton", "Thomson", "Rutherford", "Bohr"], c: 1 },
+                { q: "The center of the atom is the:", a: ["Cloud", "Shell", "Nucleus", "Orbit"], c: 2 },
+                { q: "Kinetic Molecular Theory explains matter in terms of:", a: ["Static parts", "Particle motion", "Gravity", "Color"], c: 1 },
+                { q: "As temperature increases, gas particles:", a: ["Slow down", "Shrink", "Move faster", "Vibrate less"], c: 2 },
+                { q: "Neutrons have which charge?", a: ["Positive", "Negative", "Neutral", "Double"], c: 2 },
+                { q: "Most of an atom's volume is:", a: ["Nucleus", "Protons", "Empty space", "Solid"], c: 2 },
+                { q: "Electrons are found in the:", a: ["Nucleus", "Proton cloud", "Electron cloud", "Core"], c: 2 },
+                { q: "Isotopes of an element differ in:", a: ["Protons", "Electrons", "Neutrons", "Charge"], c: 2 }
+            ]
+        },
+        {
+            title: "Unit 3: Matter Properties & Conservation (PS.3)",
+            questions: [
+                { q: "Pure substances include elements and:", a: ["Mixtures", "Compounds", "Solutions", "Colloids"], c: 1 },
+                { q: "A physical change affects:", a: ["Chemical identity", "Form/Appearance", "Atomic structure", "Bonds"], c: 1 },
+                { q: "Density is a:", a: ["Chemical property", "Physical property", "Biological trait", "Variable"], c: 1 },
+                { q: "Matter cannot be created or destroyed is the Law of:", a: ["Inertia", "Conservation", "Gravity", "Motion"], c: 1 },
+                { q: "Ionic bonding involves:", a: ["Sharing electrons", "Transferring electrons", "Nuclear decay", "Heat"], c: 1 },
+                { q: "Covalent bonding involves:", a: ["Sharing electrons", "Transferring electrons", "Static", "Magnets"], c: 0 },
+                { q: "A precipitate forming indicates a:", a: ["Physical change", "Chemical change", "Phase change", "Density shift"], c: 1 },
+                { q: "Balanced equations show conservation of:", a: ["Volume", "Matter/Mass", "Color", "Temperature"], c: 1 },
+                { q: "Melting ice is a:", a: ["Chemical change", "Physical change", "Nuclear change", "Bonding"], c: 1 },
+                { q: "Reactivity with acid is a:", a: ["Physical property", "Chemical property", "Generic trait", "Constant"], c: 1 }
+            ]
+        },
+        {
+            title: "Unit 4: The Periodic Table (PS.4)",
+            questions: [
+                { q: "Elements are organized by increasing:", a: ["Mass", "Atomic number", "Alphabet", "Size"], c: 1 },
+                { q: "Horizontal rows are called:", a: ["Groups", "Families", "Periods", "Columns"], c: 2 },
+                { q: "Vertical columns are called:", a: ["Periods", "Groups", "Layers", "Levels"], c: 1 },
+                { q: "Metals are generally:", a: ["Dull", "Brittle", "Conductors", "Gases"], c: 2 },
+                { q: "Nonmetals are located on the:", a: ["Left", "Right", "Bottom", "Middle"], c: 1 },
+                { q: "Metalloids have properties of:", a: ["Only metals", "Only nonmetals", "Both metals and nonmetals", "Noble gases"], c: 2 },
+                { q: "Group 18 elements are:", a: ["Alkali metals", "Halogens", "Noble gases", "Transition"], c: 2 },
+                { q: "Chemical symbols represent:", a: ["Formulas", "Elements", "Mixtures", "Bonds"], c: 1 },
+                { q: "Atomic mass is the sum of protons and:", a: ["Electrons", "Neutrons", "Quarks", "Photons"], c: 1 },
+                { q: "Group 1 elements are:", a: ["Noble gases", "Alkali metals", "Halogens", "Inert"], c: 1 }
+            ]
+        },
+        {
+            title: "Unit 5: Energy Conservation & Transfer (PS.5)",
+            questions: [
+                { q: "Energy of motion is:", a: ["Potential", "Kinetic", "Stored", "Nuclear"], c: 1 },
+                { q: "Energy cannot be created/destroyed is the Law of:", a: ["Motion", "Gravity", "Conservation of Energy", "Thermodynamics"], c: 2 },
+                { q: "A battery stores energy as:", a: ["Kinetic", "Mechanical", "Chemical potential", "Nuclear"], c: 2 },
+                { q: "Energy transfer by direct contact is:", a: ["Convection", "Radiation", "Conduction", "Inertia"], c: 2 },
+                { q: "Energy transfer through fluids is:", a: ["Conduction", "Convection", "Radiation", "Static"], c: 1 },
+                { q: "Sunlight is energy transfer by:", a: ["Conduction", "Convection", "Radiation", "Contact"], c: 2 },
+                { q: "Mechanical energy is the sum of kinetic and:", a: ["Thermal", "Potential", "Chemical", "Sound"], c: 1 },
+                { q: "Electrical energy can be transformed into:", a: ["Light", "Heat", "Mechanical", "All of these"], c: 3 },
+                { q: "Societal needs are often met by transforming:", a: ["Matter", "Energy", "Atoms", "Laws"], c: 1 },
+                { q: "Renewable energy sources include:", a: ["Coal", "Natural gas", "Solar", "Oil"], c: 2 }
+            ]
+        },
+        {
+            title: "Unit 6: Waves & Energy Movement (PS.6)",
+            questions: [
+                { q: "Sound is a:", a: ["Transverse wave", "Longitudinal wave", "Electromagnetic wave", "Vacuum wave"], c: 1 },
+                { q: "Light is a:", a: ["Mechanical wave", "Longitudinal wave", "Transverse wave", "Medium wave"], c: 2 },
+                { q: "Mechanical waves require a:", a: ["Vacuum", "Medium", "Battery", "Lens"], c: 1 },
+                { q: "The high point of a transverse wave is the:", a: ["Trough", "Crest", "Amplitude", "Node"], c: 1 },
+                { q: "The low point of a transverse wave is the:", a: ["Crest", "Trough", "Frequency", "Wavelength"], c: 1 },
+                { q: "Wavelength is the distance between:", a: ["Crest to Trough", "Crest to Crest", "Node to Crest", "Zero to High"], c: 1 },
+                { q: "Frequency is measured in:", a: ["Meters", "Seconds", "Hertz", "Watts"], c: 2 },
+                { q: "Wave interference can be constructive or:", a: ["Positive", "Destructive", "Additive", "Neutral"], c: 1 },
+                { q: "Reflection is waves:", a: ["Bending", "Bouncing off", "Stopping", "Speeding up"], c: 1 },
+                { q: "Refraction is waves:", a: ["Bouncing", "Bending due to medium change", "Absorbing", "Ending"], c: 1 }
+            ]
+        },
+        {
+            title: "Unit 7: Electromagnetic Radiation (PS.7)",
+            questions: [
+                { q: "EM radiation can travel through a:", a: ["Solid only", "Medium only", "Vacuum", "Wire only"], c: 2 },
+                { q: "Which has the longest wavelength?", a: ["X-rays", "Gamma rays", "Radio waves", "Visible light"], c: 2 },
+                { q: "Which has the highest energy?", a: ["Radio waves", "Microwaves", "Gamma rays", "Infrared"], c: 2 },
+                { q: "Visible light is part of the:", a: ["Sonic spectrum", "EM spectrum", "Nuclear spectrum", "Gravity spectrum"], c: 1 },
+                { q: "Which color has the shortest wavelength?", a: ["Red", "Green", "Violet", "Yellow"], c: 2 },
+                { q: "Infrared radiation is often felt as:", a: ["Sound", "Heat", "X-rays", "Color"], c: 1 },
+                { q: "Ultraviolet light can cause:", a: ["Hearing loss", "Sunburn", "Photosynthesis", "Gravity"], c: 1 },
+                { q: "X-rays are used for:", a: ["Radio", "Cooking", "Medical imaging", "Remote controls"], c: 2 },
+                { q: "Microwaves are used for:", a: ["Bones", "Communication/Heating", "Night vision", "Sterilization"], c: 1 },
+                { q: "The speed of light in a vacuum is:", a: ["Varies", "Constant", "Zero", "Slow"], c: 1 }
+            ]
+        },
+        {
+            title: "Unit 8: Work, Force, & Motion (PS.8)",
+            questions: [
+                { q: "Force is equal to mass times:", a: ["Speed", "Velocity", "Acceleration", "Time"], c: 2 },
+                { q: "An object's resistance to change in motion is:", a: ["Friction", "Inertia", "Gravity", "Weight"], c: 1 },
+                { q: "Newton's Third Law involves action and:", a: ["Motion", "Reaction", "Force", "Inertia"], c: 1 },
+                { q: "Velocity is speed in a specific:", a: ["Time", "Distance", "Direction", "Mass"], c: 2 },
+                { q: "Work is done when a force moves an object a:", a: ["Speed", "Distance", "Time", "Angle"], c: 1 },
+                { q: "Acceleration is a change in:", a: ["Mass", "Velocity", "Inertia", "Volume"], c: 1 },
+                { q: "Gravity is a force of:", a: ["Repulsion", "Attraction", "Static", "Friction"], c: 1 },
+                { q: "Friction acts in the ____ direction of motion:", a: ["Same", "Opposite", "Perpendicular", "Upward"], c: 1 },
+                { q: "Position is described relative to a:", a: ["Variable", "Reference point", "Motion", "Speed"], c: 1 },
+                { q: "Weight is the force of ____ on an object:", a: ["Inertia", "Gravity", "Mass", "Air"], c: 1 }
+            ]
+        },
+        {
+            title: "Unit 9: Electricity & Magnetism (PS.9)",
+            questions: [
+                { q: "Static electricity is an imbalance of:", a: ["Protons", "Charge", "Neutrons", "Atoms"], c: 1 },
+                { q: "Materials that allow charge to flow are:", a: ["Insulators", "Conductors", "Resistors", "Magnets"], c: 1 },
+                { q: "A path for electric current is a:", a: ["Magnet", "Circuit", "Static", "Charge"], c: 1 },
+                { q: "Magnetic fields are strongest at the:", a: ["Center", "Poles", "Wire", "Battery"], c: 1 },
+                { q: "Electric current creates a:", a: ["New atom", "Magnetic field", "Vacuum", "Mass"], c: 1 },
+                { q: "Electromagnets can be turned:", a: ["Off", "On/Off", "Blue", "Permanent"], c: 1 },
+                { q: "Series circuits have ____ path(s):", a: ["One", "Many", "Zero", "Variable"], c: 0 },
+                { q: "Parallel circuits have ____ path(s):", a: ["One", "Multiple", "No", "Broken"], c: 1 },
+                { q: "Insulators ____ the flow of electricity:", a: ["Help", "Stop/Resist", "Start", "Double"], c: 1 },
+                { q: "Generators use magnetism to create:", a: ["Gravity", "Electricity", "Heat", "Mass"], c: 1 }
+            ]
+        }
+    ];
+
+    let score = 0;
+    let attempted = 0;
+
+    function init() {
+        const container = document.getElementById('quiz-container');
+        units.forEach(unit => {
+            const title = document.createElement('div');
+            title.className = 'unit-title';
+            title.innerText = unit.title;
+            container.appendChild(title);
+
+            unit.questions.forEach((q, qIdx) => {
+                const block = document.createElement('div');
+                block.className = 'question-block';
+                let opts = '';
+                q.a.forEach((opt, oIdx) => {
+                    opts += `<button onclick="check(this, ${oIdx}, ${q.c})">${opt}</button>`;
+                });
+                block.innerHTML = `<span class="question-text">${q.q}</span><div class="options">${opts}</div>`;
+                container.appendChild(block);
+            });
+        });
+    }
+
+    window.check = function(btn, chosen, correct) {
+        const buttons = btn.parentElement.querySelectorAll('button');
+        attempted++;
+        if (chosen === correct) {
+            btn.classList.add('correct');
+            score++;
+        } else {
+            btn.classList.add('wrong');
+            buttons[correct].classList.add('correct');
+        }
+        buttons.forEach(b => b.disabled = true);
+        document.getElementById('score').innerText = score;
+        document.getElementById('attempted').innerText = attempted;
+    };
+
+    init();
+</script>
+
+</body>
+</html>
